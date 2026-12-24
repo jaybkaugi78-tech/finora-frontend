@@ -15,6 +15,8 @@ import {
 import { apiFetch } from "../services/api";
 import { formatCurrency } from "../utils/currency";
 
+import { AnalyticsSkeleton } from "../components/skeletons/PageSkeletons";
+
 function numberOrNull(value) {
   if (value === null || value === undefined || value === "") {
     return null;
@@ -167,11 +169,7 @@ export default function Analytics() {
   }, []);
 
   if (!data && !error) {
-    return (
-      <div className="loading-state">
-        Loading analytics...
-      </div>
-    );
+    return <AnalyticsSkeleton />;
   }
 
   if (error) {

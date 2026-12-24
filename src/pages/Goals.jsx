@@ -28,6 +28,8 @@ import ProgressBar
   from "../components/ProgressBar";
 
 
+import { GoalsSkeleton } from "../components/skeletons/PageSkeletons";
+
 const EMPTY_FORM = {
   name: "",
   target_amount: "",
@@ -348,11 +350,7 @@ export default function Goals() {
 
 
   if (!items) {
-    return (
-      <div className="loading-state">
-        Loading goals...
-      </div>
-    );
+    return <GoalsSkeleton />;
   }
 
 

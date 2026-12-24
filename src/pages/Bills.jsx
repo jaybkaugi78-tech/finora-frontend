@@ -26,6 +26,8 @@ import {
 } from "../utils/currency";
 
 
+import { BillsSkeleton } from "../components/skeletons/PageSkeletons";
+
 const EMPTY_FORM = {
   name: "",
   amount: "",
@@ -425,11 +427,7 @@ export default function Bills() {
 
 
   if (!items) {
-    return (
-      <div className="loading-state">
-        Loading bills...
-      </div>
-    );
+    return <BillsSkeleton />;
   }
 
 

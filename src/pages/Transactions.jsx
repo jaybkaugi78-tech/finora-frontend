@@ -27,6 +27,8 @@ import {
 } from "../utils/currency";
 
 
+import { TransactionsSkeleton } from "../components/skeletons/PageSkeletons";
+
 export default function Transactions() {
   const [items, setItems] =
     useState(null);
@@ -211,11 +213,7 @@ export default function Transactions() {
 
 
   if (!items) {
-    return (
-      <div className="loading-state">
-        Loading transactions...
-      </div>
-    );
+    return <TransactionsSkeleton />;
   }
 
 

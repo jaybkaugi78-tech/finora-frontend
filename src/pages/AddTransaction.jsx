@@ -10,6 +10,8 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { apiFetch } from "../services/api";
 
 // Supports direct arrays and common backend response wrappers.
+import { AddTransactionSkeleton } from "../components/skeletons/PageSkeletons";
+
 function extractList(data, key) {
   if (Array.isArray(data)) return data;
 
@@ -336,11 +338,7 @@ export default function AddTransaction() {
   }
 
   if (loading) {
-    return (
-      <div className="loading-state">
-        Loading transaction...
-      </div>
-    );
+    return <AddTransactionSkeleton />;
   }
 
   return (

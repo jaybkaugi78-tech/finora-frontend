@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import {
@@ -21,6 +22,16 @@ import { apiFetch, getStoredUser } from "../services/api";
 
 import { formatCurrency, formatDate } from "../utils/currency";
 
+import {
+  Skeleton,
+  SkeletonText,
+  SkeletonCircle,
+  SkeletonCard,
+  SkeletonRow,
+  SkeletonProgress,
+} from "../components/skeletons/skeleton";
+
+
 function ProgressBar({ percentage = 0, danger = false }) {
   const width = Math.min(Math.max(Number(percentage) || 0, 0), 100);
 
@@ -35,6 +46,7 @@ function ProgressBar({ percentage = 0, danger = false }) {
   );
 }
 
+
 function dueText(days) {
   if (days === 0) {
     return "Due today";
@@ -46,6 +58,174 @@ function dueText(days) {
 
   return `Due in ${days} days`;
 }
+
+
+/* Dashboard Skeleton Loading Screen */
+
+function DashboardSkeleton() {
+  return (
+    <div className="page-content">
+
+      {/* Page heading */}
+      <section className="page-heading">
+        <div style={{ width: "60%" }}>
+          <SkeletonText width="150px" />
+
+          <div style={{ marginTop: 14 }}>
+            <SkeletonText width="260px" height="25px" />
+          </div>
+
+          <div style={{ marginTop: 12 }}>
+            <SkeletonText width="200px" />
+          </div>
+        </div>
+
+        <Skeleton width="145px" height="42px" radius="10px" />
+      </section>
+
+
+      {/* Balance section */}
+      <section className="hero-balance">
+        <div className="hero-balance-main">
+          <SkeletonText width="130px" />
+
+          <div style={{ marginTop: 16 }}>
+            <SkeletonText width="220px" height="38px" />
+          </div>
+
+          <div style={{ display: "flex", gap: 20, marginTop: 20 }}>
+            <SkeletonText width="110px" />
+            <SkeletonText width="110px" />
+          </div>
+        </div>
+
+        <div className="safe-spend-card">
+          <SkeletonCircle size="42px" />
+
+          <div style={{ flex: 1 }}>
+            <SkeletonText width="100px" />
+
+            <div style={{ marginTop: 12 }}>
+              <SkeletonText width="130px" height="22px" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Statistics */}
+      <section className="stats-grid">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <SkeletonCard key={index} />
+        ))}
+      </section>
+
+
+      {/* Budgets and goals */}
+      <section className="dashboard-overview-grid">
+
+        <article className="panel">
+          <SkeletonText width="120px" />
+
+          <div style={{ marginTop: 15 }}>
+            <SkeletonText width="180px" height="22px" />
+          </div>
+
+          <div style={{ display: "flex", gap: 20, marginTop: 25 }}>
+            <SkeletonText width="30%" height="20px" />
+            <SkeletonText width="30%" height="20px" />
+            <SkeletonText width="30%" height="20px" />
+          </div>
+
+          <div style={{ marginTop: 25 }}>
+            <SkeletonProgress />
+            <SkeletonProgress />
+            <SkeletonProgress />
+          </div>
+        </article>
+
+
+        <article className="panel">
+          <SkeletonText width="100px" />
+
+          <div style={{ marginTop: 15 }}>
+            <SkeletonText width="160px" height="22px" />
+          </div>
+
+          <div style={{ marginTop: 25 }}>
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
+          </div>
+        </article>
+
+      </section>
+
+
+      {/* Transactions and bills */}
+      <section className="dashboard-grid">
+
+        <article className="panel panel-large">
+          <SkeletonText width="130px" height="20px" />
+
+          <div style={{ marginTop: 20 }}>
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
+          </div>
+        </article>
+
+
+        <article className="panel">
+          <SkeletonText width="100px" height="20px" />
+
+          <div style={{ marginTop: 20 }}>
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
+          </div>
+        </article>
+
+      </section>
+
+
+      {/* Accounts and quick actions */}
+      <section className="dashboard-bottom-grid">
+
+        <article className="panel">
+          <SkeletonText width="100px" height="20px" />
+
+          <div style={{ marginTop: 20 }}>
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
+          </div>
+        </article>
+
+
+        <article className="panel">
+          <SkeletonText width="120px" />
+
+          <div style={{ marginTop: 18 }}>
+            <SkeletonText width="200px" height="22px" />
+          </div>
+
+          <div style={{ marginTop: 20 }}>
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
+          </div>
+        </article>
+
+      </section>
+
+    </div>
+  );
+}
+
+
+/* Main Dashboard */
 
 export default function Dashboard() {
   const user = getStoredUser();
@@ -60,26 +240,36 @@ export default function Dashboard() {
       .catch((err) => setError(err.message));
   }, []);
 
+
+  /* Loading state */
   if (!data && !error) {
-    return <div className="loading-state">Loading Finora...</div>;
+    return <DashboardSkeleton />;
   }
+
 
   return (
     <div className="page-content">
+
+      {/* Page heading */}
       <section className="page-heading">
         <div>
           <span className="eyebrow">Your financial overview</span>
 
-          <h1>Good to see you, {user?.full_name?.split(" ")[0] || "there"}.</h1>
+          <h1>
+            Good to see you, {user?.full_name?.split(" ")[0] || "there"}.
+          </h1>
 
           <p>Here's what's happening with your money.</p>
         </div>
 
+
         <div className="dashboard-heading-actions">
           {data?.unread_notifications > 0 && (
-            <Link className="dashboard-notification-button" to="/notifications">
+            <Link
+              className="dashboard-notification-button"
+              to="/notifications"
+            >
               <Bell size={17} />
-
               <span>{data.unread_notifications}</span>
             </Link>
           )}
@@ -91,11 +281,15 @@ export default function Dashboard() {
         </div>
       </section>
 
+
       {error ? (
         <div className="auth-error">{error}</div>
       ) : (
         <>
+
+          {/* Hero balance */}
           <section className="hero-balance">
+
             <div className="hero-balance-main">
               <span>Available balance</span>
 
@@ -114,6 +308,7 @@ export default function Dashboard() {
               </div>
             </div>
 
+
             <div className="safe-spend-card">
               <div className="safe-spend-icon">
                 <Sparkles size={20} />
@@ -127,9 +322,13 @@ export default function Dashboard() {
                 <small>After upcoming bills</small>
               </div>
             </div>
+
           </section>
 
+
+          {/* Statistics */}
           <section className="stats-grid">
+
             <article className="stat-card success">
               <span className="eyebrow">Net cash flow</span>
 
@@ -138,13 +337,17 @@ export default function Dashboard() {
               <small>Income minus expenses</small>
             </article>
 
+
             <article className="stat-card">
               <span className="eyebrow">Savings rate</span>
 
-              <strong>{Number(data.savings_rate || 0).toFixed(1)}%</strong>
+              <strong>
+                {Number(data.savings_rate || 0).toFixed(1)}%
+              </strong>
 
               <small>This month</small>
             </article>
+
 
             <article className="stat-card warning">
               <span className="eyebrow">Upcoming bills</span>
@@ -154,6 +357,7 @@ export default function Dashboard() {
               <small>Next 30 days</small>
             </article>
 
+
             <article className="stat-card">
               <span className="eyebrow">Transactions</span>
 
@@ -161,10 +365,15 @@ export default function Dashboard() {
 
               <small>This month</small>
             </article>
+
           </section>
 
+
+          {/* Budgets and goals */}
           <section className="dashboard-overview-grid">
+
             <article className="panel dashboard-budget-panel">
+
               <div className="panel-heading">
                 <div>
                   <span className="eyebrow">Monthly plan</span>
@@ -177,9 +386,12 @@ export default function Dashboard() {
                 </Link>
               </div>
 
+
               {data.budgets?.length ? (
                 <>
+
                   <div className="dashboard-budget-summary">
+
                     <div>
                       <span>Spent</span>
 
@@ -187,6 +399,7 @@ export default function Dashboard() {
                         {formatCurrency(data.budget_summary.spent)}
                       </strong>
                     </div>
+
 
                     <div>
                       <span>Budgeted</span>
@@ -196,6 +409,7 @@ export default function Dashboard() {
                       </strong>
                     </div>
 
+
                     <div>
                       <span>Remaining</span>
 
@@ -203,18 +417,27 @@ export default function Dashboard() {
                         {formatCurrency(data.budget_summary.remaining)}
                       </strong>
                     </div>
+
                   </div>
+
 
                   <ProgressBar
                     percentage={data.budget_summary.percentage}
                     danger={data.budget_summary.percentage > 100}
                   />
 
+
                   <div className="dashboard-budget-list">
                     {data.budgets.map((budget) => (
-                      <div className="dashboard-budget-item" key={budget.id}>
+                      <div
+                        className="dashboard-budget-item"
+                        key={budget.id}
+                      >
+
                         <div>
-                          <strong>{budget.category?.name || "Budget"}</strong>
+                          <strong>
+                            {budget.category?.name || "Budget"}
+                          </strong>
 
                           <span>
                             {formatCurrency(budget.spent)} of{" "}
@@ -222,18 +445,24 @@ export default function Dashboard() {
                           </span>
                         </div>
 
+
                         <strong
                           className={
-                            budget.is_over_budget ? "dashboard-danger-text" : ""
+                            budget.is_over_budget
+                              ? "dashboard-danger-text"
+                              : ""
                           }
                         >
                           {Number(budget.percentage).toFixed(0)}%
                         </strong>
+
                       </div>
                     ))}
                   </div>
+
                 </>
               ) : (
+
                 <div className="dashboard-empty-block">
                   <ReceiptText size={24} />
 
@@ -249,10 +478,15 @@ export default function Dashboard() {
                     Create budget
                   </Link>
                 </div>
+
               )}
+
             </article>
 
+
+            {/* Savings goals */}
             <article className="panel dashboard-goals-panel">
+
               <div className="panel-heading">
                 <div>
                   <span className="eyebrow">Progress</span>
@@ -265,29 +499,46 @@ export default function Dashboard() {
                 </Link>
               </div>
 
+
               {data.goals?.length ? (
+
                 <div className="dashboard-goal-list">
                   {data.goals.map((goal) => (
-                    <div className="dashboard-goal-item" key={goal.id}>
+                    <div
+                      className="dashboard-goal-item"
+                      key={goal.id}
+                    >
+
                       <div className="dashboard-goal-heading">
+
                         <div className="dashboard-mini-icon">
                           <Target size={16} />
                         </div>
 
+
                         <div>
                           <strong>{goal.name}</strong>
 
-                          <span>{formatCurrency(goal.saved_amount)} saved</span>
+                          <span>
+                            {formatCurrency(goal.saved_amount)} saved
+                          </span>
                         </div>
 
-                        <strong>{Number(goal.percentage).toFixed(0)}%</strong>
+
+                        <strong>
+                          {Number(goal.percentage).toFixed(0)}%
+                        </strong>
+
                       </div>
 
                       <ProgressBar percentage={goal.percentage} />
+
                     </div>
                   ))}
                 </div>
+
               ) : (
+
                 <div className="dashboard-empty-block">
                   <Target size={24} />
 
@@ -303,12 +554,19 @@ export default function Dashboard() {
                     Add goal
                   </Link>
                 </div>
+
               )}
+
             </article>
+
           </section>
 
+
+          {/* Transactions and bills */}
           <section className="dashboard-grid">
+
             <article className="panel panel-large">
+
               <div className="panel-heading">
                 <div>
                   <span className="eyebrow">Recent activity</span>
@@ -321,10 +579,17 @@ export default function Dashboard() {
                 </Link>
               </div>
 
+
               {data.recent_transactions?.length ? (
+
                 data.recent_transactions.map((transaction) => (
-                  <div className="transaction-row" key={transaction.id}>
+                  <div
+                    className="transaction-row"
+                    key={transaction.id}
+                  >
+
                     <div className="transaction-left">
+
                       <div className="dashboard-transaction-icon">
                         {transaction.transaction_type === "income" ? (
                           <ArrowUpRight size={17} />
@@ -334,6 +599,7 @@ export default function Dashboard() {
                           <ArrowRight size={17} />
                         )}
                       </div>
+
 
                       <div>
                         <strong>
@@ -351,9 +617,12 @@ export default function Dashboard() {
                           {formatDate(transaction.transaction_date)}
                         </span>
                       </div>
+
                     </div>
 
+
                     <div className="transaction-right">
+
                       <strong
                         className={
                           transaction.transaction_type === "income"
@@ -369,15 +638,26 @@ export default function Dashboard() {
 
                         {formatCurrency(transaction.amount)}
                       </strong>
+
                     </div>
+
                   </div>
                 ))
+
               ) : (
-                <div className="empty-state">No transactions yet.</div>
+
+                <div className="empty-state">
+                  No transactions yet.
+                </div>
+
               )}
+
             </article>
 
+
+            {/* Bills */}
             <article className="panel dashboard-bills-panel">
+
               <div className="panel-heading">
                 <div>
                   <span className="eyebrow">Coming up</span>
@@ -390,13 +670,20 @@ export default function Dashboard() {
                 </Link>
               </div>
 
+
               {data.upcoming_bill_items?.length ? (
+
                 <div className="dashboard-bill-list">
                   {data.upcoming_bill_items.map((bill) => (
-                    <div className="dashboard-bill-item" key={bill.id}>
+                    <div
+                      className="dashboard-bill-item"
+                      key={bill.id}
+                    >
+
                       <div className="dashboard-mini-icon">
                         <CalendarDays size={16} />
                       </div>
+
 
                       <div>
                         <strong>{bill.name}</strong>
@@ -404,26 +691,41 @@ export default function Dashboard() {
                         <span>{dueText(bill.days_until_due)}</span>
                       </div>
 
-                      <strong>{formatCurrency(bill.amount)}</strong>
+
+                      <strong>
+                        {formatCurrency(bill.amount)}
+                      </strong>
+
                     </div>
                   ))}
                 </div>
+
               ) : (
+
                 <div className="dashboard-empty-block compact">
                   <CalendarDays size={23} />
 
                   <div>
                     <strong>No bills due soon</strong>
 
-                    <span>Nothing scheduled within the next 30 days.</span>
+                    <span>
+                      Nothing scheduled within the next 30 days.
+                    </span>
                   </div>
                 </div>
+
               )}
+
             </article>
+
           </section>
 
+
+          {/* Accounts and quick actions */}
           <section className="dashboard-bottom-grid">
+
             <article className="panel dashboard-accounts-panel">
+
               <div className="panel-heading">
                 <div>
                   <span className="eyebrow">Your money</span>
@@ -436,13 +738,20 @@ export default function Dashboard() {
                 </Link>
               </div>
 
+
               {data.accounts?.length ? (
+
                 <div className="dashboard-account-list">
                   {data.accounts.map((account) => (
-                    <div className="dashboard-account-item" key={account.id}>
+                    <div
+                      className="dashboard-account-item"
+                      key={account.id}
+                    >
+
                       <div className="dashboard-mini-icon">
                         <WalletCards size={16} />
                       </div>
+
 
                       <div>
                         <strong>{account.name}</strong>
@@ -452,23 +761,36 @@ export default function Dashboard() {
                         </span>
                       </div>
 
+
                       <strong>
                         {formatCurrency(account.balance, account.currency)}
                       </strong>
+
                     </div>
                   ))}
                 </div>
+
               ) : (
-                <div className="empty-state">No accounts yet.</div>
+
+                <div className="empty-state">
+                  No accounts yet.
+                </div>
+
               )}
+
             </article>
 
+
+            {/* Quick actions */}
             <article className="panel dashboard-quick-panel">
+
               <span className="eyebrow">Quick actions</span>
 
               <h3>What do you want to do?</h3>
 
+
               <div className="dashboard-quick-actions">
+
                 <Link to="/transactions/new">
                   <CreditCard size={18} />
 
@@ -480,6 +802,7 @@ export default function Dashboard() {
 
                   <ArrowRight size={16} />
                 </Link>
+
 
                 <Link to="/bills">
                   <ReceiptText size={18} />
@@ -493,6 +816,7 @@ export default function Dashboard() {
                   <ArrowRight size={16} />
                 </Link>
 
+
                 <Link to="/goals">
                   <Target size={18} />
 
@@ -505,6 +829,7 @@ export default function Dashboard() {
                   <ArrowRight size={16} />
                 </Link>
 
+
                 <Link to="/analytics">
                   <TrendingUp size={18} />
 
@@ -516,11 +841,16 @@ export default function Dashboard() {
 
                   <ArrowRight size={16} />
                 </Link>
+
               </div>
+
             </article>
+
           </section>
+
         </>
       )}
+
     </div>
   );
 }

@@ -28,6 +28,8 @@ import {
 } from "../utils/currency";
 
 
+import { AccountsSkeleton } from "../components/skeletons/PageSkeletons";
+
 const EMPTY_FORM = {
   name: "",
   account_type: "mobile_money",
@@ -400,11 +402,7 @@ export default function Accounts() {
 
 
   if (!accounts) {
-    return (
-      <div className="loading-state">
-        Loading accounts...
-      </div>
-    );
+    return <AccountsSkeleton />;
   }
 
 

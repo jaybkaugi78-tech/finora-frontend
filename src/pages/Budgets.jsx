@@ -25,6 +25,8 @@ import ProgressBar
   from "../components/ProgressBar";
 
 
+import { BudgetsSkeleton } from "../components/skeletons/PageSkeletons";
+
 const MONTHS = [
   "January",
   "February",
@@ -369,11 +371,7 @@ export default function Budgets() {
 
 
   if (!items) {
-    return (
-      <div className="loading-state">
-        Loading budgets...
-      </div>
-    );
+    return <BudgetsSkeleton />;
   }
 
 
